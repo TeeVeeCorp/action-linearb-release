@@ -1,0 +1,32 @@
+# Org baseline from the GitHub security rollout (TV1-37157), template v2 (TV1-38389).
+# This repo owns this file: adjust schedules, limits, groups and ignores as needed.
+#
+# Maintenance mode: version updates are off (open-pull-requests-limit: 0 on every
+# entry). Security updates still arrive, grouped by the `security` group.
+# If this repo is actively developed, restore version updates from template v2
+# (monthly grouped minor+patch, quarterly majors).
+version: 2
+updates:
+  # npm - security updates only (version updates off)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 16 10 * *"
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: "security-updates"
+        patterns: ["*"]
+
+  # github-actions - security updates only (version updates off)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "cron"
+      cronjob: "0 16 10 * *"
+    open-pull-requests-limit: 0
+    groups:
+      security:
+        applies-to: "security-updates"
+        patterns: ["*"]
