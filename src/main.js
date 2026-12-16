@@ -11,7 +11,7 @@ async function run() {
     const refName = core.getInput('ref_name', { required: true })
     const serviceNames = core.getInput('services')
 
-    let timestamp = core.getInput('time_stamp')
+    let timestamp = core.getInput('timestamp')
     let stage = core.getInput('stage')
 
     if (!timestamp) {
@@ -25,7 +25,7 @@ async function run() {
     let services = undefined
 
     if (serviceNames) {
-      services = services.split(',').map(item => item.trim())
+      services = serviceNames.split(',').map(item => item.trim())
     }
 
     const body = JSON.stringify({
